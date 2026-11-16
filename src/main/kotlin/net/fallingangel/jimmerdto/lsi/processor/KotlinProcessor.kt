@@ -103,9 +103,17 @@ class KotlinProcessor : LanguageProcessor, CompilerContext {
         val property = element.narrow<KtProperty>()
         return analyze(property) {
             // TODO Unresolved
-            val annotations = property.symbol.annotations.mapNotNull { resolve(it) }
-            val type = resolve(property.symbol.returnType) ?: return null
-            LProperty(property.name ?: return null, type, property.isAbstract(), annotations, property, containingLClass)
+            val symbol = property.symbol
+            val annotations = symbol.annotations.mapNotNull { resolve(it) }
+            val type = resolve(symbol.returnType) ?: return null
+            LProperty(
+                property.name ?: return null,
+                type,
+                symbol.modality == KaSymbolModality.ABSTRACT,
+                annotations,
+                property,
+                containingLClass,
+            )
         }
     }
 
