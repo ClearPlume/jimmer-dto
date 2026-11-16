@@ -15,7 +15,7 @@ plugins {
 }
 
 group = "net.fallingangel"
-version = "0.1.1"
+version = "0.1.2"
 
 // 构建依赖
 val ideVersion = "2025.1"

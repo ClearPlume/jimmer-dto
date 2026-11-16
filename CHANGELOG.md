@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## [0.1.2] - 2026-11-16
+
+### Fixed
+
+* Removed a binary-incompatible dependency on Kotlin's refactoring implementation, preventing compatibility errors on IntelliJ IDEA 2026.3.
+
 ## [0.1.1] - 2026-11-06
 
 ### Changed
