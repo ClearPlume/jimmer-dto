@@ -1,5 +1,6 @@
 import org.jetbrains.changelog.Changelog
 import org.jetbrains.changelog.markdownToHTML
+import org.jetbrains.intellij.platform.gradle.IntelliJPlatformType
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
@@ -18,6 +19,7 @@ version = "0.1.1"
 
 // 构建依赖
 val ideVersion = "2025.1"
+val verifyVersion = "2026.3"
 
 // 插件兼容范围
 val sinceVersion = "251"
@@ -37,7 +39,7 @@ repositories {
 
 dependencies {
     intellijPlatform {
-        intellijIdeaCommunity(ideVersion)
+        intellijIdea(ideVersion)
         bundledPlugins("com.intellij.java", "org.jetbrains.kotlin", "com.intellij.gradle", "org.jetbrains.idea.maven")
 
         testFramework(TestFrameworkType.Platform)
@@ -96,9 +98,7 @@ intellijPlatform {
     }
 
     pluginVerification {
-        ides.create {
-            version = ideVersion
-        }
+        ides.create(IntelliJPlatformType.IntellijIdea, verifyVersion)
     }
 
     signing {
